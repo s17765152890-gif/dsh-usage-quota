@@ -38,7 +38,6 @@ function mount(options = {}) {
     get: name => (name === 'credentials'
       ? { resolve: ref => Promise.resolve(KEYS[ref] ? { value: KEYS[ref], source: 'env' } : undefined) }
       : services[name]),
-    connection: { requestRejection: () => undefined },
     webServer: { register: value => { route = value; return () => {} } },
     effect: fn => { fn() },
     logger: { warn: () => {} },

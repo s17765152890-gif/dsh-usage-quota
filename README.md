@@ -105,7 +105,7 @@ plugin_manager action=install_bundle target=<本仓库的绝对路径或已发�
 ## 兼容性
 
 - 依赖 DSH 客户端服务 `modelDirectories`（模型目录）与插槽 `conversation.composer.dock`、`conversation.input.right`。
-- 宿主侧依赖 `webServer`、`connection`、`credentials` 三个服务。
+- 宿主侧依赖 `webServer`、`credentials` 两个服务。DSH 0.3.0 起路由鉴权由 `webServer` 统一负责（注册的路由默认 `auth: 'required'`），旧的 `connection.requestRejection` 已移除；本插件在存在该方法时仍会调用，兼容 0.2.x 与 0.3.x（已在 0.3.0-rc.4 实测）。
 - 只使用 Node 内置模块与 Web 标准 API（`fetch`、`AbortSignal.any`），需要 Node 20.3+。
 
 ## 开发
